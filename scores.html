@@ -5,14 +5,14 @@
     <style>
         #pylode {
             position: fixed;
-            top: 130px;
-            left: -80px;
+            top: 205px;
+            left: -150px;
             font-size: small;
             transform: rotate(-90deg);
             color: grey;
         }
         #pylode a {
-            font-size: 2em;
+            font-size: 1.5em;
             font-weight: bold;
             text-decoration: none;
             color: #005A9C;
@@ -28,6 +28,12 @@
         }
         #pylode #version {
             font-size: 1.0em;
+        }
+
+        #profile {
+            font-style: italic;
+            font-size: 1.25em;
+            color: darkred!important;
         }
 
         .cardinality {
@@ -136,7 +142,7 @@
             background-position: top left;
             background-attachment: fixed;
             background-repeat: no-repeat;
-            text-align: justify;
+            text-align: left;
         }
 
         section {
@@ -260,19 +266,56 @@
 code{
     word-wrap: break-word;
   }
-  table {
+table {
     table-layout: fixed;
     width: 100%;
-  }
-  td {
+}
+td {
     word-wrap: break-word;
-  }
+}
+#legend table.entity {
+    width: 25%;
+}
 	</style>
     <link href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABhklEQVQ4jbWPzStEURjG3yQLirlGKUnKFO45Z+SjmXvnnmthQcpCoVhYmD/AwmJiI3OvZuZc2U3UlKU0/gAslMw9JgvhHxAr2fko7r0jHSsl+TgbTz2Lt5731/MASEiJW9ONml2QyX6rsGalmnT74v8BDf12hxJfpV8d1uwNKUBYszabdFv84L8B9X0rESVmmUup2fme0cVhJWaZHw4NWL1SewEAfDe6H3Dy6Ll456WEJsRZS630MwCAOI20ei5OBpxse5zcBZw8eS4uPpfIuDiCainIg9umBCU0GZzgLZ9Hn31OgoATL+CkLDGB5H1OKj4nFd/FBxUXJ0UZNb4edw/6nLyJXaj5FeCVyPLNIVmYK8TG1IwWb16L1gEACAFV90ftoT8bdOX0EeyY99gxBXZMgRz6qGb1KantAACI0UvE6F5XJqEjpsdURouI0Vt5gGOUkUNnPu7ObGIIMfNaGqDmjDRi9FZldF1lRgYzeqUyeoiY4ag5Iy3RgOYRM8+/M2bG8efsO4hGrpmJseyMAAAAAElFTkSuQmCC" rel="icon" sizes="16x16" type="image/png">
     <link href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAC40lEQVRYhe2UT0hUQRzHp6Iss1B3VZKIDbbdfW9mnoi4f3zzjkJQeOgS0SEIb1EWBGGlLLu460zQPQM1unUIIjA6rfpm6ZAhHjoIRVQUFUlEbG+euTsdXG1d3VL3bVD4g+9h+L35fT/8fvN7ADgY9aHY5fpIvK82HO9ysu66wxWOzbkjcekKx0a2ALYA/n2AGi3a6ArFezcidziecQygNhhrcUficjP6PwBqtGijKxy/thnVBePHywYoDsFhl53GV8SEcsTx4usCMLUewTVpc23BNvEzm6Neyf1+KcG2vwqwUjgrOJq2JmHftwmkVBRGTvncFodnbI7vChO/FRznCmHsNM7aHM9Yk7Df5iqsLMw9sMNOK2g+jS4IEz0UJv4iuJZb2RltWnB4UZqH6ioGAgAAGe5vtiZhtzDx7OoRadLmeM7m6IRjhnLMW2Vx1bA5GhAmnhIcz6/xNj4Ujsky8UspwfayjDPjsF2Y6L7N8Vzx/BfP+KPg6LbgSqd8DnfJW2CnbaLhfH5ephpqygJYvQU4Z3P82TLRsDDhUTnmrSq+Y3N0Mg+Xldy/zwEAnLMWZ3pHpNExmfLs/t0dOdVcbT0JeKxUwFP2VljjqiE47Jp53LTXNxhsUZjerTByXWX6VZWRs/4bIQ2ACv+UAomgDzLCISNZxAxZKMhIDjLy1JfsaK+I+eGBUBNk5E2x8RogX/PdcDZUqieWTSh5D6nOVKqfhoycUmlHFFIyu5RXqf7AcQDISCpv/tqbMBqK883RtmpISRoxQyJKPgGn3wNk5NEigDFa6hslqV/Kj+FdBQD0bshIDlKSLlVcoWQo36UhR80BAMB73lulMn0EMpJTqD6qJiOt3mho/8GbkT2BZNgDB/V+RI0fkOrT3kRIVQbaDizJm2hdNbINBxwk5xAj3yEjuV9rZ1iIkgxixkLBA83mz8uCjLwoGwAx0vOnFSy5mtR4VTaAQvVORMnwZgSpzkrV/QmdE2tKe46+MQAAAABJRU5ErkJggg==" rel="icon" sizes="32x32" type="image/png">
     <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
     <script id="schema.org" type="application/ld+json">
 [
+  {
+    "@id": "https://linked.data.gov.au/def/scores",
+    "@type": [
+      "https://schema.org/DefinedTermSet"
+    ],
+    "https://schema.org/creator": [
+      {
+        "@id": "https://orcid.org/0000-0002-8742-7730"
+      }
+    ],
+    "https://schema.org/description": [
+      {
+        "@language": "en",
+        "@value": "This ontology describes scores calculated for catalogued resources using scoring systems such as those based on the CARE and FAIR principles. It provides properties to link resources to their scores."
+      }
+    ],
+    "https://schema.org/license": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#anyURI",
+        "@value": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "https://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "Scores Ontology"
+      }
+    ],
+    "https://schema.org/publisher": [
+      {
+        "@id": "https://linked.data.gov.au/org/idn"
+      }
+    ]
+  },
   {
     "@id": "https://linked.data.gov.au/org/idn",
     "https://schema.org/name": [
@@ -299,40 +342,6 @@ code{
       {
         "@language": "en",
         "@value": "Nicholas J. Car"
-      }
-    ]
-  },
-  {
-    "@id": "https://linked.data.gov.au/def/scores",
-    "@type": [
-      "https://schema.org/DefinedTermSet"
-    ],
-    "https://schema.org/creator": [
-      {
-        "@id": "https://orcid.org/0000-0002-8742-7730"
-      }
-    ],
-    "https://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "This is an ontology designed to represent the scores that have been calculated for catalogues resources according to various principles, such as the CARE and FAIR principles. The ontology also provides properties to link Resources to scores."
-      }
-    ],
-    "https://schema.org/license": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#anyURI",
-        "@value": "https://creativecommons.org/licenses/by/4.0/"
-      }
-    ],
-    "https://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Scores Ontology"
-      }
-    ],
-    "https://schema.org/publisher": [
-      {
-        "@id": "https://linked.data.gov.au/org/idn"
       }
     ]
   }
@@ -387,9 +396,9 @@ code{
                                     <g id="vector_iD_icon" transform="translate(924.000000, 72.000000)">
                                         <path d="M72,36 C72,55.884375 55.884375,72 36,72 C16.115625,72 0,55.884375 0,36 C0,16.115625 16.115625,0 36,0 C55.884375,0 72,16.115625 72,36 Z" id="Path" fill="#A6CE39"></path>
                                         <g id="Group" transform="translate(18.868966, 12.910345)" fill="#FFFFFF">
-                                            <polygon id="Path" points="5.03734929 39.1250878 0.695429861 39.1250878 0.695429861 9.14431787 5.03734929 9.14431787 5.03734929 22.6930505 5.03734929 39.1250878"></polygon>
+                                            <polygon id="orcid-path-1" points="5.03734929 39.1250878 0.695429861 39.1250878 0.695429861 9.14431787 5.03734929 9.14431787 5.03734929 22.6930505 5.03734929 39.1250878"></polygon>
                                             <path d="M11.409257,9.14431787 L23.1380784,9.14431787 C34.303014,9.14431787 39.2088191,17.0664074 39.2088191,24.1486995 C39.2088191,31.846843 33.1470485,39.1530811 23.1944669,39.1530811 L11.409257,39.1530811 L11.409257,9.14431787 Z M15.7511765,35.2620194 L22.6587756,35.2620194 C32.49858,35.2620194 34.7541226,27.8438084 34.7541226,24.1486995 C34.7541226,18.1301509 30.8915059,13.0353795 22.4332213,13.0353795 L15.7511765,13.0353795 L15.7511765,35.2620194 Z" id="Shape"></path>
-                                            <path d="M5.71401206,2.90182329 C5.71401206,4.441452 4.44526937,5.72914146 2.86638958,5.72914146 C1.28750978,5.72914146 0.0187670918,4.441452 0.0187670918,2.90182329 C0.0187670918,1.33420133 1.28750978,0.0745051096 2.86638958,0.0745051096 C4.44526937,0.0745051096 5.71401206,1.36219458 5.71401206,2.90182329 Z" id="Path"></path>
+                                            <path d="M5.71401206,2.90182329 C5.71401206,4.441452 4.44526937,5.72914146 2.86638958,5.72914146 C1.28750978,5.72914146 0.0187670918,4.441452 0.0187670918,2.90182329 C0.0187670918,1.33420133 1.28750978,0.0745051096 2.86638958,0.0745051096 C4.44526937,0.0745051096 5.71401206,1.36219458 5.71401206,2.90182329 Z" id="orcid-path-2"></path>
                                         </g>
                                     </g>
                                 </g>
@@ -415,7 +424,7 @@ code{
               <a class="hover_property" href="http://www.w3.org/2002/07/owl#versionIRI" title="The property that identifies the version IRI of an ontology. Defined in The OWL 2 Schema vocabulary (OWL 2)">Version Iri</a>
             </dt>
             <dd>
-              <a href="#0.0.1">scores:0.0.1</a>
+              <a href="https://linked.data.gov.au/def/scores/0.0.1">scores:0.0.1</a>
             </dd>
           </div>
           <div>
@@ -434,15 +443,24 @@ code{
             <dt>
               <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
             </dt>
-            <dd><p>This is an ontology designed to represent the scores that have been calculated for catalogues resources according to various principles, such as the CARE and FAIR principles. The ontology also provides properties to link Resources to scores.</p></dd>
+            <dd><p>This ontology describes scores calculated for catalogued resources using scoring systems such as those based on the CARE and FAIR principles. It provides properties to link resources to their scores.</p></dd>
+          </div>
+          <div>
+            <dt><a href="https://schema.org/codeRepository">Code repository</a></dt>
+            <dd><a href="https://github.com/idn-au/scores-ont">idn-au/scores-ont</a></dd>
+          </div>
+          <div>
+            <dt><a href="https://schema.org/dateModified">Modified</a></dt>
+            <dd><time datetime="2026-12-22">22 December 2026</time></dd>
           </div>
         </dl>
       </div>
       <div class="section" id="overview">
-        <div style="text-align:center">
-          <img src="scores.png" alt="overview image">
-          <p><strong>Figure 1</strong>: Overview diagram</p>
-        </div>
+        <h2>Overview</h2>
+        <figure>
+          <a href="scores.svg"><img src="scores.png" style="max-width:100%;height:auto" alt="A resource links to a score, which groups observations. CARE and FAIR point values are non-negative integers."></a>
+          <figcaption>Scores, observations and point values. <a href="scores.svg">View the full diagram</a>.</figcaption>
+        </figure>
       </div>
       <div class="section" id="classes">
         <h2>Classes</h2>
@@ -469,7 +487,7 @@ code{
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A Score is a value, or set of values, for a catalogues Resource that has been calculated from metadata or data elements known for the resource in accordance with a scoring principles or metric system, such as the FAIR principles</p></td>
+              <td><p>A value or set of values calculated for a catalogued resource by applying a scoring system to its data or metadata.</p></td>
             </tr>
             <tr>
               <th>
@@ -513,9 +531,37 @@ code{
                 </span>
               </td>
             </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://w3id.org/profile/ontdoc/superClassOf" title="Inverse of RDFS' subClassOf. Defined in Ontology Documentation Profile">Super Class Of</a>
+              </th>
+              <td>
+                <ul>
+                  <li>
+                    <span>
+                      <a href="#CareScore">CARE Score</a>
+                      <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#FairScore">FAIR Score</a>
+                      <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#LcLabelsScore">Local Context Labels Score</a>
+                      <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                    </span>
+                  </li>
+                </ul>
+              </td>
+            </tr>
           </table>
         </div>
-        <div class="property entity" id="CAREScore">
+        <div class="property entity" id="CareScore">
+          <span id="CAREScore"></span>
           <h3>CARE Score
             <sup class="sup-c" title="OWL/RDFS Class">c</sup>
           </h3>
@@ -538,7 +584,7 @@ code{
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A score according to the CARE Principles for Indigenous Data Governance (CARE: https://www.gida-global.org/care) principles</p></td>
+              <td><p>A score calculated using metrics based on the CARE Principles for Indigenous Data Governance.</p></td>
             </tr>
             <tr>
               <th>
@@ -565,9 +611,21 @@ code{
                 <a href="https://ardc.edu.au/resource/the-care-principles/">https://ardc.edu.au/resource/the-care-principles/</a>
               </td>
             </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subClassOf" title="The subject is a subclass of a class. Defined in The RDF Schema vocabulary (RDFS)">Sub Class Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Score">Score</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
           </table>
         </div>
-        <div class="property entity" id="FAIRScore">
+        <div class="property entity" id="FairScore">
+          <span id="FAIRScore"></span>
           <h3>FAIR Score
             <sup class="sup-c" title="OWL/RDFS Class">c</sup>
           </h3>
@@ -590,7 +648,7 @@ code{
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A score according to the Findable, Accessible, Interoperable and Reusable (FAIR: https://www.go-fair.org/fair-principles/) principles</p></td>
+              <td><p>A score calculated using metrics based on the FAIR principles of findability, accessibility, interoperability and reusability.</p></td>
             </tr>
             <tr>
               <th>
@@ -617,9 +675,21 @@ code{
                 <a href="https://force11.org/info/the-fair-data-principles/">https://force11.org/info/the-fair-data-principles/</a>
               </td>
             </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subClassOf" title="The subject is a subclass of a class. Defined in The RDF Schema vocabulary (RDFS)">Sub Class Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Score">Score</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
           </table>
         </div>
-        <div class="property entity" id="LocalContextLabelsScore">
+        <div class="property entity" id="LcLabelsScore">
+          <span id="LocalContextLabelsScore"></span>
           <h3>Local Context Labels Score
             <sup class="sup-c" title="OWL/RDFS Class">c</sup>
           </h3>
@@ -642,7 +712,7 @@ code{
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A score according to the Local Context Labels (LC Labels: https://localcontexts.org/)</p></td>
+              <td><p>A score calculated using metrics based on Local Contexts Labels.</p></td>
             </tr>
             <tr>
               <th>
@@ -667,6 +737,17 @@ code{
               </th>
               <td>
                 <a href="https://localcontexts.org/">https://localcontexts.org/</a>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subClassOf" title="The subject is a subclass of a class. Defined in The RDF Schema vocabulary (RDFS)">Sub Class Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Score">Score</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
               </td>
             </tr>
           </table>
@@ -697,13 +778,13 @@ code{
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>The subject Resource has a Score calculated for it from its metadata</p></td>
+              <td><p>Links a catalogued resource to a score calculated for it.</p></td>
             </tr>
             <tr>
               <th>
                 <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#scopeNote" title="A note that helps to clarify the meaning and/or the use of a concept. Defined in SKOS Vocabulary">Scope Note</a>
               </th>
-              <td><p>As per Data Cube modelling, a Score, being a group of Observations, a qb:ObservationGroup, is linked to the thing that is scored (observed), the catalogues Resource, via a property of the Observation instance. This property then is an alternate linking mechanism and not the only one or even the primary one: it is Resource-centric, as opposed to Observations-centric.</p></td>
+              <td><p>Use scores:hasScore to link a resource directly to its score. The score groups observations using qb:observation. Each observation can identify the resource it describes using scores:refResource.</p></td>
             </tr>
             <tr>
               <th>
@@ -775,7 +856,7 @@ code{
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>The catalogued Resource that the Score is for</p></td>
+              <td><p>The catalogued resource described by the observation.</p></td>
             </tr>
             <tr>
               <th>
@@ -810,7 +891,7 @@ code{
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>The Temporal Entity that the Score is for</p></td>
+              <td><p>The instant or interval to which the observation refers.</p></td>
             </tr>
             <tr>
               <th>
@@ -838,9 +919,12 @@ code{
             </tr>
           </table>
         </div>
+      </div>
+      <div class="section" id="datatypeproperties">
+        <h2>Datatype Properties</h2>
         <div class="property entity" id="scorevalue">
           <h3>score value
-            <sup class="sup-op" title="OWL Object Property">op</sup>
+            <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
           </h3>
           <table>
             <tr>
@@ -853,21 +937,14 @@ code{
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>The value of a dimension of a Score</p></td>
+              <td><p>The value recorded for a score observation.</p></td>
             </tr>
             <tr>
               <th>
                 <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subPropertyOf" title="The subject is a subproperty of a property. Defined in The RDF Schema vocabulary (RDFS)">Sub Property Of</a>
               </th>
               <td>
-                <ul>
-                  <li>
-                    <a href="http://purl.org/linked-data/sdmx/2009/measure#obsValue">sdmxm:obsValue</a>
-                  </li>
-                  <li>
-                    <a href="http://www.w3.org/2002/07/owl#DatatypeProperty">DatatypeProperty</a>
-                  </li>
-                </ul>
+                <a href="http://purl.org/linked-data/sdmx/2009/measure#obsValue">sdmxm:obsValue</a>
               </td>
             </tr>
             <tr>
@@ -879,13 +956,13 @@ code{
                   <li>
                     <span>
                       <a href="#fairScoreValue">FAIR score value</a>
-                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                      <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
                     </span>
                   </li>
                   <li>
                     <span>
                       <a href="#careScoreValue">CARE score value</a>
-                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                      <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
                     </span>
                   </li>
                 </ul>
@@ -903,7 +980,7 @@ code{
         </div>
         <div class="property entity" id="fairScoreValue">
           <h3>FAIR score value
-            <sup class="sup-op" title="OWL Object Property">op</sup>
+            <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
           </h3>
           <table>
             <tr>
@@ -916,7 +993,7 @@ code{
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>The value of a dimension of a FAIR Score, i.e. F, A, I or R. FAIR scores are always positive integers.</p></td>
+              <td><p>The number of points awarded for a FAIR component (F, A, I or R).</p></td>
             </tr>
             <tr>
               <th>
@@ -925,7 +1002,7 @@ code{
               <td>
                 <span>
                   <a href="#scorevalue">score value</a>
-                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                  <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
                 </span>
               </td>
             </tr>
@@ -938,25 +1015,25 @@ code{
                   <li>
                     <span>
                       <a href="#fairFScore">Findability Score</a>
-                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                      <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
                     </span>
                   </li>
                   <li>
                     <span>
                       <a href="#fairAScore">Accessibility Score</a>
-                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                      <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
                     </span>
                   </li>
                   <li>
                     <span>
                       <a href="#fairIScore">Interoperability Score</a>
-                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                      <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
                     </span>
                   </li>
                   <li>
                     <span>
                       <a href="#fairRScore">Reusability Score</a>
-                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                      <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
                     </span>
                   </li>
                 </ul>
@@ -967,14 +1044,14 @@ code{
                 <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
               </th>
               <td>
-                <a href="http://www.w3.org/2001/XMLSchema#positiveInteger">xsd:positiveInteger</a>
+                <a href="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">xsd:nonNegativeInteger</a>
               </td>
             </tr>
           </table>
         </div>
         <div class="property entity" id="careScoreValue">
           <h3>CARE score value
-            <sup class="sup-op" title="OWL Object Property">op</sup>
+            <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
           </h3>
           <table>
             <tr>
@@ -987,7 +1064,7 @@ code{
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>The value of a dimension of a CARE Score, i.e. C, A, I or R.</p></td>
+              <td><p>The number of points awarded for a CARE component (C, A, R or E).</p></td>
             </tr>
             <tr>
               <th>
@@ -996,15 +1073,23 @@ code{
               <td>
                 <span>
                   <a href="#scorevalue">score value</a>
-                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                  <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
                 </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <a href="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">xsd:nonNegativeInteger</a>
               </td>
             </tr>
           </table>
         </div>
         <div class="property entity" id="fairFScore">
           <h3>Findability Score
-            <sup class="sup-op" title="OWL Object Property">op</sup>
+            <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
           </h3>
           <table>
             <tr>
@@ -1028,15 +1113,23 @@ code{
               <td>
                 <span>
                   <a href="#fairScoreValue">FAIR score value</a>
-                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                  <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
                 </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <a href="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">xsd:nonNegativeInteger</a>
               </td>
             </tr>
           </table>
         </div>
         <div class="property entity" id="fairAScore">
           <h3>Accessibility Score
-            <sup class="sup-op" title="OWL Object Property">op</sup>
+            <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
           </h3>
           <table>
             <tr>
@@ -1060,7 +1153,7 @@ code{
               <td>
                 <span>
                   <a href="#fairScoreValue">FAIR score value</a>
-                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                  <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
                 </span>
               </td>
             </tr>
@@ -1069,14 +1162,14 @@ code{
                 <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
               </th>
               <td>
-                <a href="http://www.w3.org/2001/XMLSchema#positiveInteger">xsd:positiveInteger</a>
+                <a href="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">xsd:nonNegativeInteger</a>
               </td>
             </tr>
           </table>
         </div>
         <div class="property entity" id="fairIScore">
           <h3>Interoperability Score
-            <sup class="sup-op" title="OWL Object Property">op</sup>
+            <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
           </h3>
           <table>
             <tr>
@@ -1100,7 +1193,7 @@ code{
               <td>
                 <span>
                   <a href="#fairScoreValue">FAIR score value</a>
-                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                  <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
                 </span>
               </td>
             </tr>
@@ -1109,14 +1202,14 @@ code{
                 <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
               </th>
               <td>
-                <a href="http://www.w3.org/2001/XMLSchema#positiveInteger">xsd:positiveInteger</a>
+                <a href="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">xsd:nonNegativeInteger</a>
               </td>
             </tr>
           </table>
         </div>
         <div class="property entity" id="fairRScore">
           <h3>Reusability Score
-            <sup class="sup-op" title="OWL Object Property">op</sup>
+            <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
           </h3>
           <table>
             <tr>
@@ -1140,7 +1233,7 @@ code{
               <td>
                 <span>
                   <a href="#fairScoreValue">FAIR score value</a>
-                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                  <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
                 </span>
               </td>
             </tr>
@@ -1149,7 +1242,7 @@ code{
                 <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
               </th>
               <td>
-                <a href="http://www.w3.org/2001/XMLSchema#positiveInteger">xsd:positiveInteger</a>
+                <a href="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">xsd:nonNegativeInteger</a>
               </td>
             </tr>
           </table>
@@ -1166,13 +1259,13 @@ code{
           <dd>
             <code>http://purl.org/dc/terms/</code>
           </dd>
+          <dt id="ns1">ns1</dt>
+          <dd>
+            <code>https://linked.data.gov.au/def/</code>
+          </dd>
           <dt id="owl">owl</dt>
           <dd>
             <code>http://www.w3.org/2002/07/owl#</code>
-          </dd>
-          <dt id="prov">prov</dt>
-          <dd>
-            <code>http://www.w3.org/ns/prov#</code>
           </dd>
           <dt id="qb">qb</dt>
           <dd>
@@ -1186,10 +1279,6 @@ code{
           <dd>
             <code>http://www.w3.org/2000/01/rdf-schema#</code>
           </dd>
-          <dt id="schema">schema</dt>
-          <dd>
-            <code>https://schema.org/</code>
-          </dd>
           <dt id="scores">scores</dt>
           <dd>
             <code>https://linked.data.gov.au/def/scores/</code>
@@ -1198,7 +1287,11 @@ code{
           <dd>
             <code>http://purl.org/linked-data/sdmx/2009/measure#</code>
           </dd>
-          <dt id="sdo">sdo</dt>
+          <dt id="prov">prov</dt>
+          <dd>
+            <code>http://www.w3.org/ns/prov#</code>
+          </dd>
+          <dt id="sdo"><span id="schema">sdo</span></dt>
           <dd>
             <code>https://schema.org/</code>
           </dd>
@@ -1231,17 +1324,26 @@ code{
             </td>
             <td>Object Properties</td>
           </tr>
+          <tr>
+            <td>
+              <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
+            </td>
+            <td>Datatype Properties</td>
+          </tr>
         </table>
       </div>
     </div>
     <div id="pylode">
-      <p>made by 
+      <p>made by
         <a href="https://github.com/rdflib/pyLODE">
           <span id="p">p</span>
           <span id="y">y</span>
           <span>LODE</span>
         </a>
-        <a href="https://github.com/rdflib/pyLODE/release/3.0.5a" id="version">3.0.5a</a>
+        <a href="https://github.com/rdflib/pyLODE/release/3.2.1" id="version">3.2.1</a>
+        <span> with the </span>
+        <a href="https://w3id.org/profile/ontpub" id="profile">OntPub</a>
+        <span>profile</span>
       </p>
     </div>
     <div id="toc">
@@ -1254,6 +1356,11 @@ code{
         </li>
         <li>
           <h4>
+            <a href="#overview">Overview</a>
+          </h4>
+        </li>
+        <li>
+          <h4>
             <a href="#classes">Classes</a>
           </h4>
           <ul class="second">
@@ -1261,13 +1368,13 @@ code{
               <a href="#Score">Score</a>
             </li>
             <li>
-              <a href="#CAREScore">CARE Score</a>
+              <a href="#CareScore">CARE Score</a>
             </li>
             <li>
-              <a href="#FAIRScore">FAIR Score</a>
+              <a href="#FairScore">FAIR Score</a>
             </li>
             <li>
-              <a href="#LocalContextLabelsScore">Local Context Labels Score</a>
+              <a href="#LcLabelsScore">Local Context Labels Score</a>
             </li>
           </ul>
         </li>
@@ -1285,6 +1392,13 @@ code{
             <li>
               <a href="#ReferenceTime">Reference Time</a>
             </li>
+          </ul>
+        </li>
+        <li>
+          <h4>
+            <a href="#datatypeproperties">Datatype Properties</a>
+          </h4>
+          <ul class="second">
             <li>
               <a href="#scorevalue">score value</a>
             </li>
@@ -1320,10 +1434,10 @@ code{
               <a href="#dcterms">dcterms</a>
             </li>
             <li>
-              <a href="#owl">owl</a>
+              <a href="#ns1">ns1</a>
             </li>
             <li>
-              <a href="#prov">prov</a>
+              <a href="#owl">owl</a>
             </li>
             <li>
               <a href="#qb">qb</a>
@@ -1333,9 +1447,6 @@ code{
             </li>
             <li>
               <a href="#rdfs">rdfs</a>
-            </li>
-            <li>
-              <a href="#schema">schema</a>
             </li>
             <li>
               <a href="#scores">scores</a>

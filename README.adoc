@@ -1,23 +1,23 @@
 = Scores Model
 
-This repository contains the Scoring Model, a Semantic Web / Knowledge Graph ontology, used to represent the scores of catalogued items with respect to valrious principles, such as https://www.go-fair.org/fair-principles/[FAIR] and https://ardc.edu.au/resource/the-care-principles/[CARE].
+The Scores Ontology describes scores calculated for catalogued resources using metrics based on principles such as https://www.go-fair.org/fair-principles/[FAIR] and https://www.gida-global.org/careprinciples[CARE].
 
 == Overview
 
-An overview of this model's classes and properties, and their relations to common model elements is given below:
-
 [#img-rdf]
 .Overview of the Scores Model
-image::scores.png[Scores Model overview,600,400,align="center"]
+image::scores.svg[Scores and their observations,align="center"]
 
-The thing being scored is the generic `dcat:Resource` which means anything catalogued according to DCAT could have a score indicated with the `scores:hasScore` property. Note also that scores in this model, which are `qb:ObservationCollection` instances, can indicate the thing they are a score for by using a `scores:refResource` property.
+A catalogued resource (`dcat:Resource`) can link to a score using `scores:hasScore`. CARE, FAIR and Local Contexts Labels scores are subclasses of `scores:Score`.
+
+A score is a group of observations (`qb:ObservationGroup`). It links to individual observations through `qb:observation`. Each observation can refer to the catalogued resource through `scores:refResource` and to the relevant time through `scores:refTime`.
+
+CARE and FAIR point values are non-negative integers. A value of zero records an observed score of zero. An absent value leaves the score unspecified.
 
 
 == Details
 
-This ontology is documented in full at:
-
-* https://idn-au.github.io/scores-ont/scores.html
+See the https://idn-au.github.io/scores-ont/scores.html[ontology documentation] or the link:scores.ttl[Turtle source].
 
 == Licensing & Rights
 

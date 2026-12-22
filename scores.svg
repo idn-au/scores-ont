@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="744" viewBox="0 0 1160 744" role="img" aria-labelledby="title desc">
+  <title id="title">Scores, observations and point values</title>
+  <desc id="desc">A catalogued resource links to a score, a group of observations. Each observation can reference a resource and a time. CARE and FAIR point values are non-negative integers.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#456074"/>
+    </marker>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #17344b; font-size: 20px; text-anchor: middle }
+      .heading { text-anchor: start; font-size: 23px; font-weight: bold }
+      .link { fill: none; stroke: #456074; stroke-width: 2; marker-end: url(#arrow) }
+      .external { fill: #f1f5f8; stroke: #9baebd; stroke-width: 1.5 }
+      .local { fill: #e6f5f2; stroke: #488a84; stroke-width: 1.5 }
+      .label { font-size: 17px; fill: #34536a }
+      .note { text-anchor: start; font-size: 18px; fill: #34536a }
+    </style>
+  </defs>
+  <rect width="1160" height="744" fill="white"/>
+  <text x="28" y="35" class="heading">Scores and observations</text>
+  <rect x="28" y="68" width="240" height="54" rx="7" class="external"/>
+  <text x="148" y="102">dcat:Resource</text>
+  <path d="M268 95 H444" class="link"/>
+  <text x="357" y="82" class="label">scores:hasScore</text>
+  <rect x="446" y="68" width="248" height="54" rx="7" class="local"/>
+  <text x="570" y="102">scores:Score</text>
+  <path d="M694 95 H870" class="link"/>
+  <text x="782" y="82" class="label">rdfs:subClassOf</text>
+  <rect x="872" y="68" width="260" height="54" rx="7" class="external"/>
+  <text x="1002" y="102">qb:ObservationGroup</text>
+  <rect x="428" y="201" width="284" height="114" rx="7" class="local"/>
+  <text x="570" y="234">scores:CareScore</text>
+  <text x="570" y="265">scores:FairScore</text>
+  <text x="570" y="296">scores:LcLabelsScore</text>
+  <path d="M570 201 V124" class="link"/>
+  <text x="489" y="168" class="label">rdfs:subClassOf</text>
+  <path d="M1002 122 V199" class="link"/>
+  <text x="922" y="168" class="label">qb:observation</text>
+  <rect x="872" y="201" width="260" height="54" rx="7" class="external"/>
+  <text x="1002" y="235">qb:Observation</text>
+  <path d="M1002 255 V333" class="link"/>
+  <text x="1070" y="301" class="label">scores:refTime</text>
+  <rect x="872" y="335" width="260" height="54" rx="7" class="external"/>
+  <text x="1002" y="369">time:TemporalEntity</text>
+  <path d="M872 228 H790 V362 H148 V124" class="link"/>
+  <text x="469" y="349" class="label">scores:refResource</text>
+  <path d="M28 417 H1132" fill="none" stroke="#bccbd6"/>
+  <text x="28" y="457" class="heading">Measures on each observation</text>
+  <text x="28" y="489" class="note">Arrows indicate rdfs:subPropertyOf. CARE and FAIR point values have range xsd:nonNegativeInteger.</text>
+  <rect x="28" y="527" width="240" height="176" rx="7" class="local"/>
+  <text x="148" y="567">scores:fairFScore</text>
+  <text x="148" y="603">scores:fairAScore</text>
+  <text x="148" y="639">scores:fairIScore</text>
+  <text x="148" y="675">scores:fairRScore</text>
+  <path d="M268 558 H336" class="link"/>
+  <rect x="338" y="527" width="245" height="62" rx="7" class="local"/>
+  <text x="460" y="565">scores:fairScoreValue</text>
+  <rect x="338" y="641" width="245" height="62" rx="7" class="local"/>
+  <text x="460" y="679">scores:careScoreValue</text>
+  <path d="M583 558 H615 V602 H649" class="link"/>
+  <path d="M583 672 H615 V628 H649" class="link"/>
+  <rect x="651" y="584" width="210" height="62" rx="7" class="local"/>
+  <text x="756" y="622">scores:scoreValue</text>
+  <path d="M861 615 H920" class="link"/>
+  <rect x="922" y="584" width="210" height="62" rx="7" class="external"/>
+  <text x="1027" y="622">sdmxm:obsValue</text>
+</svg>
