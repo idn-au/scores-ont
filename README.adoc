@@ -19,6 +19,24 @@ CARE and FAIR point values are non-negative integers. A value of zero records an
 
 See the https://idn-au.github.io/scores-ont/scores.html[ontology documentation] or the link:scores.ttl[Turtle source].
 
+=== Rebuild the documentation
+
+From the repository root, use https://docs.astral.sh/uv/[uv] to run the build with pyLODE 3.6.1 in an isolated environment.
+
+[source,shell]
+----
+uv run build_docs.py
+uv run build_docs.py --check
+----
+
+The first command generates `scores.html` from `scores.ttl`, using the order of terms in the Turtle file.
+The build adds the overview from `scores.png` with a link to `scores.svg` and preserves published anchors by term IRI.
+Keep both diagram files alongside the ontology.
+
+The second command compares a fresh build with the local `scores.html` without writing to it.
+Commit the regenerated `scores.html` with changes to the ontology or build script.
+For a new term, record its published fragment in `ANCHORS` in `build_docs.py` so future changes to its label or position preserve incoming links.
+
 == Licensing & Rights
 
 The creators and maintainers of this model wish for it to be available for use as widely as possible. The model is thus licensed using the permissive, and pretty standard, https://creativecommons.org/licenses/by/4.0/[Creative Commons BY 4.0]  license, a copy of the deed of which is in the file LICENSE.

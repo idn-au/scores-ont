@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<html>
-  <head>
+<!DOCTYPE html><html><head>
     <title>Scores Ontology</title>
     <style>
         #pylode {
@@ -54,16 +52,21 @@
         dd {
             margin-bottom: 10px;
             padding-top: 7px;
+            line-height: 1.6em;
         }
 
-        #metadata ul,
-        #classes ul {
+        ul.pylodelitlist {
             list-style-type: none;
+            margin-left: -40px;
         }
 
         #metadata ul li,
         #classes ul li {
-            margin-left: -40px;
+            margin-bottom: 10px;
+        }
+
+        #metadata dd p {
+          margin: 0 0 1em 0;
         }
 
         ul.hlist {
@@ -73,12 +76,19 @@
             background-color: #F4FFFF;
         }
 
-        ul.hierarchy {
-            border: 1px solid navy;
-            padding: 5px 25px 5px 25px;
+        div.hierarchy {
+            margin-bottom: 30px;
             background-color: #F4FFFF;
+            padding: 10px;
         }
 
+        ul.hierarchy {
+            padding: 5px 25px 5px 25px;
+        }
+
+        ul.hierarchy li {
+            margin-top:5px;
+        }
 
         ul.hlist li {
             display: inline;
@@ -130,7 +140,10 @@
             border-bottom: 1px solid navy;
         }
         h4 { font: bold 100% sans-serif }
-        h5 { font: italic 100% sans-serif }
+        h5 {
+            font: italic 100% sans-serif;
+            margin-bottom: 10px;
+        }
         h6 { font: small-caps 100% sans-serif }
 
         body {
@@ -165,7 +178,9 @@
         .sup-p,
         .sup-ni,
         .sup-con,
-        .sup-col {
+        .sup-col,
+        .sup-ns,
+        .sup-ps {
             cursor:help;
         }
 
@@ -205,6 +220,14 @@
             color:darkred;
         }
 
+        .sup-ns {
+            color:lightgreen;
+        }
+
+        .sup-ps {
+            color:lightblue;
+        }
+
         sup {
             margin-left: -3px;
         }
@@ -219,67 +242,139 @@
             text-decoration: none;
         }
 
-#toc {
-    position: fixed;
-    top: 0;
-    right: 0;
-    z-index: 2;
-    height: 100%;
-    overflow-y: auto;
-    padding: 10px;
-    border: solid 1px navy;
-    font-size: small;
-    width: 180px;
-}
-#toc h3 {
-    margin-top: 5px;
-}
+        #toc {
+            position: fixed;
+            top: 0;
+            right: 0;
+            z-index: 2;
+            height: 100%;
+            overflow-y: auto;
+            padding: 10px;
+            border: solid 1px navy;
+            font-size: small;
+            width: 180px;
+        }
+        #toc h3 {
+            margin-top: 5px;
+        }
 
-#toc ul {
-    list-style: none;
-    padding-left: 0;
-}
+        #toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
 
-#toc .first > li {
-    margin-top: 5px;
-}
+        #toc .first > li {
+            margin-top: 5px;
+        }
 
-#toc .second,
-#toc .third {
-    padding-left: 10px;
-}
+        #toc .second,
+        #toc .third {
+            padding-left: 10px;
+        }
 
-#content {
-    width: calc(100% - 150px);
-}
+        .second li {
+            margin-top: 0.5em;
+        }
 
-.hover_property {
-    cursor: help;
-    text-decoration: none;
-    border-bottom: dashed 1px;
-}
+        #content {
+            width: calc(100% - 150px);
+        }
 
-.setclass {
-    list-style-type: none;
-}
+        .hover_property {
+            cursor: help;
+            text-decoration: none;
+            border-bottom: dashed 1px;
+        }
 
-code{
-    word-wrap: break-word;
-  }
-table {
-    table-layout: fixed;
-    width: 100%;
-}
-td {
-    word-wrap: break-word;
-}
-#legend table.entity {
-    width: 25%;
-}
+        .setclass {
+            list-style-type: none;
+        }
+
+        code{
+            word-wrap: break-word;
+          }
+        table {
+            table-layout: fixed;
+            width: 100%;
+        }
+        td {
+            word-wrap: break-word;
+            line-height: 1.6em ;
+        }
+        #legend table.entity {
+            width: 25%;
+        }
+        @media (max-width: 768px) {
+            /* #toc and #pylode are siblings of #content directly under
+               body; flex ordering pulls the ToC (last in the document)
+               to the top of the page */
+            body {
+                display: flex;
+                flex-direction: column;
+                padding: 1em 16px;
+            }
+
+            dd {
+                margin-left: 20px;
+            }
+
+            #pylode {
+                display: none;
+            }
+
+            #content {
+                width: 100%;
+            }
+
+            #toc {
+                order: -1;
+                position: static;
+                width: auto;
+                height: auto;
+                overflow-y: visible;
+            }
+
+            img {
+                max-width: 100%;
+                height: auto;
+            }
+
+            /* long IRIs in link text must be able to break anywhere */
+            a {
+                overflow-wrap: anywhere;
+            }
+
+            /* stack property tables otherwise columns are squeezed */
+            table,
+            thead,
+            tbody,
+            tr,
+            th,
+            td {
+                display: block;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .entity th,
+            .entity td {
+                padding-bottom: 6px;
+            }
+
+            .entity td {
+                padding-bottom: 16px;
+            }
+
+            #legend table.entity {
+                width: 100%;
+            }
+        }
+
 	</style>
     <link href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABhklEQVQ4jbWPzStEURjG3yQLirlGKUnKFO45Z+SjmXvnnmthQcpCoVhYmD/AwmJiI3OvZuZc2U3UlKU0/gAslMw9JgvhHxAr2fko7r0jHSsl+TgbTz2Lt5731/MASEiJW9ONml2QyX6rsGalmnT74v8BDf12hxJfpV8d1uwNKUBYszabdFv84L8B9X0rESVmmUup2fme0cVhJWaZHw4NWL1SewEAfDe6H3Dy6Ll456WEJsRZS630MwCAOI20ei5OBpxse5zcBZw8eS4uPpfIuDiCainIg9umBCU0GZzgLZ9Hn31OgoATL+CkLDGB5H1OKj4nFd/FBxUXJ0UZNb4edw/6nLyJXaj5FeCVyPLNIVmYK8TG1IwWb16L1gEACAFV90ftoT8bdOX0EeyY99gxBXZMgRz6qGb1KantAACI0UvE6F5XJqEjpsdURouI0Vt5gGOUkUNnPu7ObGIIMfNaGqDmjDRi9FZldF1lRgYzeqUyeoiY4ag5Iy3RgOYRM8+/M2bG8efsO4hGrpmJseyMAAAAAElFTkSuQmCC" rel="icon" sizes="16x16" type="image/png">
     <link href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAC40lEQVRYhe2UT0hUQRzHp6Iss1B3VZKIDbbdfW9mnoi4f3zzjkJQeOgS0SEIb1EWBGGlLLu460zQPQM1unUIIjA6rfpm6ZAhHjoIRVQUFUlEbG+euTsdXG1d3VL3bVD4g+9h+L35fT/8fvN7ADgY9aHY5fpIvK82HO9ysu66wxWOzbkjcekKx0a2ALYA/n2AGi3a6ArFezcidziecQygNhhrcUficjP6PwBqtGijKxy/thnVBePHywYoDsFhl53GV8SEcsTx4usCMLUewTVpc23BNvEzm6Neyf1+KcG2vwqwUjgrOJq2JmHftwmkVBRGTvncFodnbI7vChO/FRznCmHsNM7aHM9Yk7Df5iqsLMw9sMNOK2g+jS4IEz0UJv4iuJZb2RltWnB4UZqH6ioGAgAAGe5vtiZhtzDx7OoRadLmeM7m6IRjhnLMW2Vx1bA5GhAmnhIcz6/xNj4Ujsky8UspwfayjDPjsF2Y6L7N8Vzx/BfP+KPg6LbgSqd8DnfJW2CnbaLhfH5ephpqygJYvQU4Z3P82TLRsDDhUTnmrSq+Y3N0Mg+Xldy/zwEAnLMWZ3pHpNExmfLs/t0dOdVcbT0JeKxUwFP2VljjqiE47Jp53LTXNxhsUZjerTByXWX6VZWRs/4bIQ2ACv+UAomgDzLCISNZxAxZKMhIDjLy1JfsaK+I+eGBUBNk5E2x8RogX/PdcDZUqieWTSh5D6nOVKqfhoycUmlHFFIyu5RXqf7AcQDISCpv/tqbMBqK883RtmpISRoxQyJKPgGn3wNk5NEigDFa6hslqV/Kj+FdBQD0bshIDlKSLlVcoWQo36UhR80BAMB73lulMn0EMpJTqD6qJiOt3mho/8GbkT2BZNgDB/V+RI0fkOrT3kRIVQbaDizJm2hdNbINBxwk5xAj3yEjuV9rZ1iIkgxixkLBA83mz8uCjLwoGwAx0vOnFSy5mtR4VTaAQvVORMnwZgSpzkrV/QmdE2tKe46+MQAAAABJRU5ErkJggg==" rel="icon" sizes="32x32" type="image/png">
     <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
     <script id="schema.org" type="application/ld+json">
 [
   {
@@ -346,7 +441,7 @@ td {
     ]
   }
 ]
-	</script>
+</script>
   </head>
   <body>
     <div id="content">
@@ -386,10 +481,8 @@ td {
               <span>
                 <span>Nicholas J. Car</span>
                 <a href="https://orcid.org/0000-0002-8742-7730">
-                    <svg width="15px" height="15px" viewBox="0 0 72 72" version="1.1"
-                        xmlns="http://www.w3.org/2000/svg"
-                        xmlns:xlink="http://www.w3.org/1999/xlink">
-                        <title>Orcid logo</title>
+                    <svg width="15px" height="15px" viewBox="0 0 72 72" version="1.1" xmlns="http://www.w3.org/2000/svg">
+                        <title>https://orcid.org/0000-0002-8742-7730</title>
                         <g id="Symbols" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
                             <g id="hero" transform="translate(-924.000000, -72.000000)" fill-rule="nonzero">
                                 <g id="Group-4">
@@ -413,7 +506,7 @@ td {
           </div>
           <div>
             <dt>
-              <a class="hover_property" href="http://purl.org/dc/terms/license" title="A legal document giving official permission to do something with the resource. Defined in DCMI Metadata Terms">License</a>
+              <a class="hover_property" href="http://purl.org/dc/terms/license" title="Recommended practice is to identify the license document with a URI. If this is not possible or feasible, a literal value that identifies the license may be provided. Defined in DCMI Metadata Terms">License</a>
             </dt>
             <dd>
               <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>
@@ -435,7 +528,7 @@ td {
           </div>
           <div>
             <dt>
-              <a class="hover_property" href="http://purl.org/dc/terms/provenance" title="A statement of any changes in ownership and custody of the resource since its creation that are significant for its authenticity, integrity, and interpretation. Defined in DCMI Metadata Terms">Provenance</a>
+              <a class="hover_property" href="http://purl.org/dc/terms/provenance" title="The statement may include a description of any changes successive custodians made to the resource. Defined in DCMI Metadata Terms">Provenance</a>
             </dt>
             <dd><p>This ontology was developed as part of the Indigenous Data Network's Catalogue Profile (https://linked.data.gov.au/def/idncp) in 2022. The structures of the various Scores - FAIR, CARE etc. - reflect those principles' structures.</p></dd>
           </div>
@@ -446,12 +539,52 @@ td {
             <dd><p>This ontology describes scores calculated for catalogued resources using scoring systems such as those based on the CARE and FAIR principles. It provides properties to link resources to their scores.</p></dd>
           </div>
           <div>
-            <dt><a href="https://schema.org/codeRepository">Code repository</a></dt>
-            <dd><a href="https://github.com/idn-au/scores-ont">idn-au/scores-ont</a></dd>
+            <dt>
+              <a class="hover_property" href="https://schema.org/codeRepository" title="Link to the repository where the un-compiled, human readable code and related code is located (SVN, github, CodePlex). Defined in None">Code Repository</a>
+            </dt>
+            <dd>
+              <a href="https://github.com/idn-au/scores-ont">https://github.com/idn-au/scores-ont</a>
+            </dd>
           </div>
           <div>
-            <dt><a href="https://schema.org/dateModified">Modified</a></dt>
-            <dd><time datetime="2026-12-22">22 December 2026</time></dd>
+            <dt>
+              <a class="hover_property" href="https://schema.org/copyrightHolder" title="The party holding the legal copyright to the CreativeWork. Defined in None">Copyright Holder</a>
+            </dt>
+            <dd>
+              <span>
+                <a href="https://mspgh.unimelb.edu.au/centres-institutes/centre-for-health-equity/research-group/indigenous-data-network">Indigenous Data Network</a>
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <a class="hover_property" href="https://schema.org/copyrightNotice" title="Text of a notice appropriate for describing the copyright aspects of this Creative Work, ideally indicating the owner of the copyright for the Work. Defined in None">Copyright Notice</a>
+            </dt>
+            <dd><p>(c) Indigenous Data Network, 2022</p></dd>
+          </div>
+          <div>
+            <dt>
+              <a class="hover_property" href="https://schema.org/copyrightYear" title="The year during which the claimed copyright for the CreativeWork was first asserted. Defined in None">Copyright Year</a>
+            </dt>
+            <dd><p>2022</p></dd>
+          </div>
+          <div>
+            <dt>
+              <a class="hover_property" href="https://schema.org/dateCreated" title="The date on which the CreativeWork was created or the item was added to a DataFeed. Defined in None">Date Created</a>
+            </dt>
+            <dd><p>2022-10-11</p></dd>
+          </div>
+          <div>
+            <dt>
+              <a class="hover_property" href="https://schema.org/dateIssued" title="The date the ticket was issued. Defined in None">Date Issued</a>
+            </dt>
+            <dd><p>2022-10-11</p></dd>
+          </div>
+          <div>
+            <dt>
+              <a class="hover_property" href="https://schema.org/dateModified" title="The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. Defined in None">Date Modified</a>
+            </dt>
+            <dd><p>2026-12-22</p></dd>
           </div>
         </dl>
       </div>
@@ -464,12 +597,32 @@ td {
       </div>
       <div class="section" id="classes">
         <h2>Classes</h2>
+        <h3 id="class-hierarchy">Class Hierarchy</h3>
+        <div class="hierarchy">
+          <ul class="hierarchy">
+            <li>
+              <a href="#Score">Score</a>
+              <ul class="hierarchy">
+                <li>
+                  <a href="#CareScore">CARE Score</a>
+                </li>
+                <li>
+                  <a href="#FairScore">FAIR Score</a>
+                </li>
+                <li>
+                  <a href="#LcLabelsScore">Local Context Labels Score</a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <h3 id="class-definitions">Class Definitions</h3>
         <div class="property entity" id="Score">
           <h3>Score
             <sup class="sup-c" title="OWL/RDFS Class">c</sup>
           </h3>
           <table>
-            <tr>
+            <tbody><tr>
               <th>IRI</th>
               <td>
                 <code>https://linked.data.gov.au/def/scores/Score</code>
@@ -508,7 +661,7 @@ td {
             </tr>
             <tr>
               <th>
-                <a class="hover_property" href="http://purl.org/dc/terms/provenance" title="A statement of any changes in ownership and custody of the resource since its creation that are significant for its authenticity, integrity, and interpretation. Defined in DCMI Metadata Terms">Provenance</a>
+                <a class="hover_property" href="http://purl.org/dc/terms/provenance" title="The statement may include a description of any changes successive custodians made to the resource. Defined in DCMI Metadata Terms">Provenance</a>
               </th>
               <td><p>Invented for this ontology</p></td>
             </tr>
@@ -522,7 +675,7 @@ td {
             </tr>
             <tr>
               <th>
-                <a class="hover_property" href="https://w3id.org/profile/ontdoc/inRangeOf" title="Inverse of rdfs:range. Defined in Ontology Documentation Profile">In Range Of</a>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/inRangeOf" title="Inverse of rdfs:range. Defined in Ontology Documentation Profile">In Range Of</a>
               </th>
               <td>
                 <span>
@@ -533,10 +686,10 @@ td {
             </tr>
             <tr>
               <th>
-                <a class="hover_property" href="https://w3id.org/profile/ontdoc/superClassOf" title="Inverse of RDFS' subClassOf. Defined in Ontology Documentation Profile">Super Class Of</a>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/superClassOf" title="Inverse of RDFS' subClassOf. Defined in Ontology Documentation Profile">Super Class Of</a>
               </th>
               <td>
-                <ul>
+                <ul class="pylodelitlist">
                   <li>
                     <span>
                       <a href="#CareScore">CARE Score</a>
@@ -558,7 +711,7 @@ td {
                 </ul>
               </td>
             </tr>
-          </table>
+          </tbody></table>
         </div>
         <div class="property entity" id="CareScore">
           <span id="CAREScore"></span>
@@ -566,7 +719,7 @@ td {
             <sup class="sup-c" title="OWL/RDFS Class">c</sup>
           </h3>
           <table>
-            <tr>
+            <tbody><tr>
               <th>IRI</th>
               <td>
                 <code>https://linked.data.gov.au/def/scores/CareScore</code>
@@ -622,7 +775,7 @@ td {
                 </span>
               </td>
             </tr>
-          </table>
+          </tbody></table>
         </div>
         <div class="property entity" id="FairScore">
           <span id="FAIRScore"></span>
@@ -630,7 +783,7 @@ td {
             <sup class="sup-c" title="OWL/RDFS Class">c</sup>
           </h3>
           <table>
-            <tr>
+            <tbody><tr>
               <th>IRI</th>
               <td>
                 <code>https://linked.data.gov.au/def/scores/FairScore</code>
@@ -686,7 +839,7 @@ td {
                 </span>
               </td>
             </tr>
-          </table>
+          </tbody></table>
         </div>
         <div class="property entity" id="LcLabelsScore">
           <span id="LocalContextLabelsScore"></span>
@@ -694,7 +847,7 @@ td {
             <sup class="sup-c" title="OWL/RDFS Class">c</sup>
           </h3>
           <table>
-            <tr>
+            <tbody><tr>
               <th>IRI</th>
               <td>
                 <code>https://linked.data.gov.au/def/scores/LcLabelsScore</code>
@@ -750,17 +903,32 @@ td {
                 </span>
               </td>
             </tr>
-          </table>
+          </tbody></table>
         </div>
       </div>
       <div class="section" id="objectproperties">
         <h2>Object Properties</h2>
+        <h3 id="object-property-hierarchy">Object Property Hierarchy</h3>
+        <div class="hierarchy">
+          <ul class="hierarchy">
+            <li>
+              <a href="#hasScore">has score</a>
+            </li>
+            <li>
+              <a href="#refResource">Reference Resource</a>
+            </li>
+            <li>
+              <a href="#refTime">Reference Time</a>
+            </li>
+          </ul>
+        </div>
+        <h3 id="object-property-definitions">Object Property Definitions</h3>
         <div class="property entity" id="hasScore">
           <h3>has score
             <sup class="sup-op" title="OWL Object Property">op</sup>
           </h3>
           <table>
-            <tr>
+            <tbody><tr>
               <th>IRI</th>
               <td>
                 <code>https://linked.data.gov.au/def/scores/hasScore</code>
@@ -805,7 +973,7 @@ td {
             </tr>
             <tr>
               <th>
-                <a class="hover_property" href="http://purl.org/dc/terms/provenance" title="A statement of any changes in ownership and custody of the resource since its creation that are significant for its authenticity, integrity, and interpretation. Defined in DCMI Metadata Terms">Provenance</a>
+                <a class="hover_property" href="http://purl.org/dc/terms/provenance" title="The statement may include a description of any changes successive custodians made to the resource. Defined in DCMI Metadata Terms">Provenance</a>
               </th>
               <td><p>Invented for this ontology</p></td>
             </tr>
@@ -815,7 +983,7 @@ td {
               </th>
               <td>
                 <span>
-                  <a href="http://purl.org/dc/terms/relation">Relation</a>
+                  <a href="http://purl.org/dc/terms/relation">relation</a>
                   <sup class="sup-p" title="RDF Property">p</sup>
                 </span>
               </td>
@@ -839,14 +1007,15 @@ td {
                 </span>
               </td>
             </tr>
-          </table>
+          </tbody></table>
         </div>
-        <div class="property entity" id="ReferenceResource">
+        <div class="property entity" id="refResource">
+          <span id="ReferenceResource"></span>
           <h3>Reference Resource
             <sup class="sup-op" title="OWL Object Property">op</sup>
           </h3>
           <table>
-            <tr>
+            <tbody><tr>
               <th>IRI</th>
               <td>
                 <code>https://linked.data.gov.au/def/scores/refResource</code>
@@ -874,14 +1043,15 @@ td {
                 <a href="http://www.w3.org/ns/dcat#Resource">dcat:Resource</a>
               </td>
             </tr>
-          </table>
+          </tbody></table>
         </div>
-        <div class="property entity" id="ReferenceTime">
+        <div class="property entity" id="refTime">
+          <span id="ReferenceTime"></span>
           <h3>Reference Time
             <sup class="sup-op" title="OWL Object Property">op</sup>
           </h3>
           <table>
-            <tr>
+            <tbody><tr>
               <th>IRI</th>
               <td>
                 <code>https://linked.data.gov.au/def/scores/refTime</code>
@@ -917,7 +1087,7 @@ td {
                 <a href="http://www.w3.org/2006/time#TemporalEntity">time:TemporalEntity</a>
               </td>
             </tr>
-          </table>
+          </tbody></table>
         </div>
       </div>
       <div class="section" id="datatypeproperties">
@@ -927,7 +1097,7 @@ td {
             <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
           </h3>
           <table>
-            <tr>
+            <tbody><tr>
               <th>IRI</th>
               <td>
                 <code>https://linked.data.gov.au/def/scores/scoreValue</code>
@@ -949,10 +1119,10 @@ td {
             </tr>
             <tr>
               <th>
-                <a class="hover_property" href="https://w3id.org/profile/ontdoc/superPropertyOf" title="Inverse of RDFS' subPropertyOf. Defined in Ontology Documentation Profile">Super Property Of</a>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/superPropertyOf" title="Inverse of RDFS' subPropertyOf. Defined in Ontology Documentation Profile">Super Property Of</a>
               </th>
               <td>
-                <ul>
+                <ul class="pylodelitlist">
                   <li>
                     <span>
                       <a href="#fairScoreValue">FAIR score value</a>
@@ -976,14 +1146,14 @@ td {
                 <a href="http://purl.org/linked-data/cube#Observation">qb:Observation</a>
               </td>
             </tr>
-          </table>
+          </tbody></table>
         </div>
         <div class="property entity" id="fairScoreValue">
           <h3>FAIR score value
             <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
           </h3>
           <table>
-            <tr>
+            <tbody><tr>
               <th>IRI</th>
               <td>
                 <code>https://linked.data.gov.au/def/scores/fairScoreValue</code>
@@ -1008,10 +1178,10 @@ td {
             </tr>
             <tr>
               <th>
-                <a class="hover_property" href="https://w3id.org/profile/ontdoc/superPropertyOf" title="Inverse of RDFS' subPropertyOf. Defined in Ontology Documentation Profile">Super Property Of</a>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/superPropertyOf" title="Inverse of RDFS' subPropertyOf. Defined in Ontology Documentation Profile">Super Property Of</a>
               </th>
               <td>
-                <ul>
+                <ul class="pylodelitlist">
                   <li>
                     <span>
                       <a href="#fairFScore">Findability Score</a>
@@ -1047,14 +1217,14 @@ td {
                 <a href="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">xsd:nonNegativeInteger</a>
               </td>
             </tr>
-          </table>
+          </tbody></table>
         </div>
         <div class="property entity" id="careScoreValue">
           <h3>CARE score value
             <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
           </h3>
           <table>
-            <tr>
+            <tbody><tr>
               <th>IRI</th>
               <td>
                 <code>https://linked.data.gov.au/def/scores/careScoreValue</code>
@@ -1085,14 +1255,14 @@ td {
                 <a href="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">xsd:nonNegativeInteger</a>
               </td>
             </tr>
-          </table>
+          </tbody></table>
         </div>
         <div class="property entity" id="fairFScore">
           <h3>Findability Score
             <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
           </h3>
           <table>
-            <tr>
+            <tbody><tr>
               <th>IRI</th>
               <td>
                 <code>https://linked.data.gov.au/def/scores/fairFScore</code>
@@ -1125,14 +1295,14 @@ td {
                 <a href="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">xsd:nonNegativeInteger</a>
               </td>
             </tr>
-          </table>
+          </tbody></table>
         </div>
         <div class="property entity" id="fairAScore">
           <h3>Accessibility Score
             <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
           </h3>
           <table>
-            <tr>
+            <tbody><tr>
               <th>IRI</th>
               <td>
                 <code>https://linked.data.gov.au/def/scores/fairAScore</code>
@@ -1165,14 +1335,14 @@ td {
                 <a href="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">xsd:nonNegativeInteger</a>
               </td>
             </tr>
-          </table>
+          </tbody></table>
         </div>
         <div class="property entity" id="fairIScore">
           <h3>Interoperability Score
             <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
           </h3>
           <table>
-            <tr>
+            <tbody><tr>
               <th>IRI</th>
               <td>
                 <code>https://linked.data.gov.au/def/scores/fairIScore</code>
@@ -1205,14 +1375,14 @@ td {
                 <a href="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">xsd:nonNegativeInteger</a>
               </td>
             </tr>
-          </table>
+          </tbody></table>
         </div>
         <div class="property entity" id="fairRScore">
           <h3>Reusability Score
             <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
           </h3>
           <table>
-            <tr>
+            <tbody><tr>
               <th>IRI</th>
               <td>
                 <code>https://linked.data.gov.au/def/scores/fairRScore</code>
@@ -1245,7 +1415,7 @@ td {
                 <a href="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">xsd:nonNegativeInteger</a>
               </td>
             </tr>
-          </table>
+          </tbody></table>
         </div>
       </div>
       <div id="namespaces">
@@ -1288,9 +1458,7 @@ td {
             <code>http://purl.org/linked-data/sdmx/2009/measure#</code>
           </dd>
           <dt id="prov">prov</dt>
-          <dd>
-            <code>http://www.w3.org/ns/prov#</code>
-          </dd>
+          <dd><code>http://www.w3.org/ns/prov#</code></dd>
           <dt id="sdo"><span id="schema">sdo</span></dt>
           <dd>
             <code>https://schema.org/</code>
@@ -1312,7 +1480,7 @@ td {
       <div id="legend">
         <h2>Legend</h2>
         <table class="entity">
-          <tr>
+          <tbody><tr>
             <td>
               <sup class="sup-c" title="OWL/RDFS Class">c</sup>
             </td>
@@ -1330,7 +1498,7 @@ td {
             </td>
             <td>Datatype Properties</td>
           </tr>
-        </table>
+        </tbody></table>
       </div>
     </div>
     <div id="pylode">
@@ -1340,9 +1508,9 @@ td {
           <span id="y">y</span>
           <span>LODE</span>
         </a>
-        <a href="https://github.com/rdflib/pyLODE/release/3.2.1" id="version">3.2.1</a>
+        <a href="https://github.com/RDFLib/pyLODE/releases/tag/3.6.1" id="version">3.6.1</a>
         <span> with the </span>
-        <a href="https://w3id.org/profile/ontpub" id="profile">OntPub</a>
+        <a href="https://linked.data.gov.au/def/ontpub" id="profile">OntPub</a>
         <span>profile</span>
       </p>
     </div>
@@ -1354,26 +1522,28 @@ td {
             <a href="#metadata">Metadata</a>
           </h4>
         </li>
-        <li>
-          <h4>
-            <a href="#overview">Overview</a>
-          </h4>
-        </li>
+        <li><h4><a href="#overview">Overview</a></h4></li>
         <li>
           <h4>
             <a href="#classes">Classes</a>
           </h4>
+          <h5>
+            <a href="#class-hierarchy" style="margin-left:10px;">Class Hierarchy</a>
+          </h5>
+          <h5>
+            <a href="#class-definitions" style="margin-left:10px;">Class Definitions</a>
+          </h5>
           <ul class="second">
-            <li>
+            <li style="margin-left:10px;">
               <a href="#Score">Score</a>
             </li>
-            <li>
+            <li style="margin-left:10px;">
               <a href="#CareScore">CARE Score</a>
             </li>
-            <li>
+            <li style="margin-left:10px;">
               <a href="#FairScore">FAIR Score</a>
             </li>
-            <li>
+            <li style="margin-left:10px;">
               <a href="#LcLabelsScore">Local Context Labels Score</a>
             </li>
           </ul>
@@ -1382,15 +1552,21 @@ td {
           <h4>
             <a href="#objectproperties">Object Properties</a>
           </h4>
+          <h5>
+            <a href="#object-property-hierarchy" style="margin-left:10px;">Object Property Hierarchy</a>
+          </h5>
+          <h5>
+            <a href="#object-property-definitions" style="margin-left:10px;">Object Property Definitions</a>
+          </h5>
           <ul class="second">
-            <li>
+            <li style="margin-left:10px;">
               <a href="#hasScore">has score</a>
             </li>
-            <li>
-              <a href="#ReferenceResource">Reference Resource</a>
+            <li style="margin-left:10px;">
+              <a href="#refResource">Reference Resource</a>
             </li>
-            <li>
-              <a href="#ReferenceTime">Reference Time</a>
+            <li style="margin-left:10px;">
+              <a href="#refTime">Reference Time</a>
             </li>
           </ul>
         </li>
@@ -1476,5 +1652,5 @@ td {
         </li>
       </ul>
     </div>
-  </body>
-</html>
+
+</body></html>
